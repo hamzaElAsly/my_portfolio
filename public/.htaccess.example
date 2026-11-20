@@ -1,0 +1,15 @@
+# Apache/LiteSpeed only. Review existing Hostinger rules before merging this example.
+RewriteEngine On
+RewriteBase /
+
+# Keep real files and directories, including /api/contact.php.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Never route API paths to the React application.
+RewriteCond %{REQUEST_URI} ^/api/ [NC]
+RewriteRule ^ - [L]
+
+# Client side routes such as /fr and /en.
+RewriteRule ^ index.html [L]
