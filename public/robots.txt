@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Add a Sitemap directive after the production domain is configured.
