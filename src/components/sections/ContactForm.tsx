@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Send } from 'lucide-react'
 import { z } from 'zod'
@@ -16,12 +16,13 @@ type FormState = 'idle' | 'loading' | 'success' | 'error'
 
 export function ContactForm() {
   const { t } = useTranslation()
+  const submitting = useRef(false)
   const [formState, setFormState] = useState<FormState>('idle')
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, boolean>>>({})
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setFormState('loading')
+    if (submitting.current) return
     const form = event.currentTarget
     const parsed = contactSchema.safeParse(Object.fromEntries(new FormData(form).entries()))
     if (!parsed.success) {
@@ -31,17 +32,24 @@ export function ContactForm() {
     }
 
     setFieldErrors({})
+    submitting.current = true
+    setFormState('loading')
     try {
       const response = await fetch(import.meta.env.VITE_CONTACT_API_URL || '/api/contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed.data),
       })
-      if (!response.ok) throw new Error('Contact service unavailable')
+      const result: unknown = await response.json()
+      if (!response.ok || typeof result !== 'object' || result === null || !('ok' in result) || result.ok !== true) {
+        throw new Error('Contact service unavailable')
+      }
       setFormState('success')
       form.reset()
     } catch {
       setFormState('error')
+    } finally {
+      submitting.current = false
     }
   }
 
@@ -68,7 +76,7 @@ export function ContactForm() {
         {invalid('message') && <small className="field-error" id="contact-message-error" role="alert">{t('contact.validationError')}</small>}
       </label>
       <label className="honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <button className="button" disabled={formState === 'loading'}>{formState === 'loading' ? t('contact.sending') : t('contact.send')} <Send size={16} /></button>
+      <button className="button" type="submit" disabled={formState === 'loading'}>{formState === 'loading' ? t('contact.sending') : t('contact.send')} <Send size={16} /></button>
       {formState === 'success' && <p className="form-message success" role="status">{t('contact.success')}</p>}
       {formState === 'error' && <p className="form-message error" role="alert">{t('contact.error')}</p>}
     </form>

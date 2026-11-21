@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
+public/api/vendor/
+contact-config.php
 
 # Editor directories and files
 .vscode/*

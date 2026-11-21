@@ -13,7 +13,7 @@ export function HeroSection({ lang, reducedMotion }: HeroSectionProps) {
   return (
     <section className="hero section-shell" id="home">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="pulse" />{t('hero.eyebrow')}</div>
+        {/* <div className="eyebrow"><span className="pulse" />{t('hero.eyebrow')}</div> */}
         <motion.h1 initial={reducedMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : .65 }}>Hamza<br /><span>El Asly</span></motion.h1>
         <h2>{t('hero.role')}</h2>
         <p>{t('hero.description')}</p>
