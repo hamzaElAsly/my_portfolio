@@ -1,7 +1,9 @@
 import { motion } from 'motion/react'
-import { ArrowDown, ArrowRight, BrainCircuit, CodeXml, Mail, MessageCircle, Send, BriefcaseBusiness } from 'lucide-react'
+import { ArrowDown, ArrowRight, BrainCircuit, Mail, MessageCircle, Send } from 'lucide-react' // CodeXml, BriefcaseBusiness
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../data/personal'
+import "@flaticon/flaticon-uicons/css/regular/rounded.css";
+import "@flaticon/flaticon-uicons/css/brands/all.css";
 
 type HeroSectionProps = { lang: 'fr' | 'en'; reducedMotion: boolean | null }
 
@@ -20,8 +22,8 @@ export function HeroSection({ lang, reducedMotion }: HeroSectionProps) {
           <a className="button button-ghost" href={socials.email}>{t('hero.contact')} <Send size={16} /></a>
         </div>
         <div className="social-row">
-          <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><CodeXml /></a>
-          <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><BriefcaseBusiness /></a>
+          <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><i className="fi fi-brands-github text-2xl" aria-hidden="true"></i></a>
+          <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><i className="fi fi-brands-linkedin text-2xl" aria-hidden="true"></i></a>
           <a href={socials.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a>
           <a href={socials.email} aria-label="Email"><Mail /></a>
           <span className="location">{t('hero.location')}</span>
@@ -29,7 +31,7 @@ export function HeroSection({ lang, reducedMotion }: HeroSectionProps) {
       </div>
       <div className="hero-art" aria-label={t('hero.avatarAlt')} role="img">
         <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="avatar-glow" />
-        <div className="avatar"><div className="hood" /><div className="head"><div className="hair" /><div className="glasses"><i /><i /></div><div className="face-line" /></div><div className="neck" /><div className="hoodie"><span>HEA</span></div><div className="headphones"><i /><b /></div></div>
+        <div className="avatar"><img src="src/assets/profil.png" alt="Profile" /></div>
         <div className="float-chip chip-code">&lt;/&gt;<small>CODE</small></div>
         <div className="float-chip chip-ai"><BrainCircuit /><small>AI</small></div>
         <div className="float-chip chip-data">01<span>10</span><small>DATA</small></div>
