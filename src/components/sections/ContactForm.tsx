@@ -35,13 +35,16 @@ export function ContactForm() {
     submitting.current = true
     setFormState('loading')
     try {
-      const response = await fetch(import.meta.env.VITE_CONTACT_API_URL || '/api/contact.php', {
+      const response = await fetch('/api/contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(parsed.data),
       })
+      if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+        throw new Error('Invalid contact service response')
+      }
       const result: unknown = await response.json()
-      if (!response.ok || typeof result !== 'object' || result === null || !('ok' in result) || result.ok !== true) {
+      if (!response.ok || typeof result !== 'object' || result === null || !('success' in result) || result.success !== true) {
         throw new Error('Contact service unavailable')
       }
       setFormState('success')
