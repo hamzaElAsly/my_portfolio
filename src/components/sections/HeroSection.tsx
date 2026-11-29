@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight, BrainCircuit, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../data/personal'
-import profilePortrait from "/images/profil.png"; //"/images/hero.png
+import profilePortrait from "/images/profil.png";
 
 type HeroSectionProps = { lang: 'fr' | 'en'; reducedMotion: boolean | null }
 
