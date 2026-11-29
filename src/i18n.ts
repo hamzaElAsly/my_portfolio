@@ -25,8 +25,9 @@ const en = {
     role: "Full Stack Developer · AI & Automation",
     description:
       "I design and build modern web platforms, SaaS solutions, and intelligent automation tools by combining software engineering, performance, and artificial intelligence.",
-    projects: "Explore my work",
-    contact: "Get in touch",
+    projects: "View My Projects",
+    downloadCv: "Download My CV",
+    cvUnavailable: "CV PDF is not available yet",
     location: "Fès, Morocco",
     avatarAlt: "Original stylized developer avatar illustration",
     artCaption: "BUILDING WHAT’S NEXT",
@@ -67,13 +68,16 @@ const en = {
     },
   },
   projects: {
+    label: "PROJECTS",
+    filterLabel: "Filter projects",
+    filters: { all: "All", web: "Web", ecommerce: "E-commerce", automation: "SaaS & Automation" },
     title: "Selected Projects",
-    lead: "A selection of products and digital experiences I have worked on.",
+    lead: "A selection of projects across software development, web applications, e-commerce, and automation.",
     open: "View case study",
     close: "Close project details",
     role: "My contribution",
     statusLabel: "Status",
-    status: { done: "Completed", pending: "Status pending" },
+    status: { done: "Completed", pending: "To be confirmed" },
     items: [
       {
         category: "SaaS / E-commerce Operations",
@@ -102,7 +106,8 @@ const en = {
     ],
   },
   experience: {
-    title: "Experience & Education",
+    label: "EXPERIENCE & EDUCATION",
+    title: "My Journey",
     lead: "A path shaped by learning, building, and solving practical problems.",
     present: "Present",
     freelance: "Full Stack Developer — Freelance",
@@ -114,8 +119,9 @@ const en = {
     certTitle: "Certifications",
   },
   services: {
-    title: "Services",
-    lead: "Practical engineering support from first idea to ongoing improvement.",
+    label: "SERVICES",
+    title: "My Services",
+    lead: "Tailored digital solutions to support your projects, from concept through deployment.",
     items: {
       web: {
         title: "Web Development",
@@ -155,9 +161,13 @@ const en = {
     },
   },
   contact: {
-    title: "Let's Build Something Great Together.",
-    description:
-      "Have an idea, a web project, or a need for software development, AI, or automation? I'd be happy to discuss your project, understand your goals, and explore opportunities to collaborate.",
+    label: "CONTACT",
+    locationLabel: "Location",
+    whatsapp: "WhatsApp",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    title: "Let's Work Together",
+    description: "Have a project, an idea, or a question? Feel free to get in touch and we can discuss it.",
     location: "Fès, Morocco",
     name: "Full name",
     email: "Email address",
@@ -204,6 +214,8 @@ const fr = {
       "Je conçois des plateformes web, des solutions SaaS et des outils d’automatisation intelligents, en combinant développement logiciel, performance et intelligence artificielle.",
     projects: "Voir mes projets",
     contact: "Me contacter",
+    downloadCv: "Télécharger mon CV",
+    cvUnavailable: "Le PDF du CV n’est pas encore disponible",
     location: "Fès, Maroc",
     avatarAlt: "Illustration originale et stylisée d’un développeur",
     artCaption: "CONSTRUIRE DEMAIN",
@@ -244,8 +256,11 @@ const fr = {
     },
   },
   projects: {
-    title: "Mes Projets",
-    lead: "Une sélection de produits et d’expériences numériques auxquels j’ai contribué.",
+    label: "PROJETS",
+    filterLabel: "Filtrer les projets",
+    filters: { all: "Tous", web: "Web", ecommerce: "E-commerce", automation: "SaaS & Automation" },
+    title: "Mes réalisations",
+    lead: "Une sélection de projets illustrant mon expérience en développement logiciel, applications web, e-commerce et automatisation.",
     open: "Voir le cas d’étude",
     close: "Fermer les détails du projet",
     role: "Ma contribution",
@@ -279,7 +294,8 @@ const fr = {
     ],
   },
   experience: {
-    title: "Parcours & Formation",
+    label: "EXPÉRIENCE & FORMATION",
+    title: "Mon parcours",
     lead: "Un parcours guidé par l’apprentissage, la création et la résolution de problèmes concrets.",
     present: "Aujourd’hui",
     freelance: "Développeur Full Stack — Freelance",
@@ -291,8 +307,9 @@ const fr = {
     certTitle: "Certifications",
   },
   services: {
-    title: "Mes Services",
-    lead: "Un accompagnement technique concret, de la première idée aux améliorations continues.",
+    label: "SERVICES",
+    title: "Mes services",
+    lead: "Des solutions digitales sur mesure pour accompagner vos projets, de la conception au déploiement.",
     items: {
       web: {
         title: "Développement Web",
@@ -332,9 +349,13 @@ const fr = {
     },
   },
   contact: {
-    title: "Construisons quelque chose ensemble.",
-    description:
-      "Vous avez une idée, un projet web ou un besoin en développement logiciel, intelligence artificielle ou automatisation ? Je serais ravi d’en discuter, d’étudier vos besoins et d’explorer les possibilités de collaboration.",
+    label: "CONTACT",
+    locationLabel: "Localisation",
+    whatsapp: "WhatsApp",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    title: "Travaillons ensemble",
+    description: "Vous avez un projet, une idée ou une question ? N’hésitez pas à me contacter pour en discuter.",
     location: "Fès, Maroc",
     name: "Nom complet",
     email: "Adresse e-mail",

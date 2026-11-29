@@ -1,9 +1,8 @@
 import { motion } from 'motion/react'
-import { ArrowDown, ArrowRight, BrainCircuit, Mail, MessageCircle, Send } from 'lucide-react' // CodeXml, BriefcaseBusiness
+import { ArrowDown, ArrowUpRight, BrainCircuit, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../data/personal'
-import "@flaticon/flaticon-uicons/css/regular/rounded.css";
-import "@flaticon/flaticon-uicons/css/brands/all.css";
+import profilePortrait from '../../assets/profil.png'
 
 type HeroSectionProps = { lang: 'fr' | 'en'; reducedMotion: boolean | null }
 
@@ -18,20 +17,20 @@ export function HeroSection({ lang, reducedMotion }: HeroSectionProps) {
         <h2>{t('hero.role')}</h2>
         <p>{t('hero.description')}</p>
         <div className="hero-actions">
-          <a className="button" href={`/${lang}#projects`}>{t('hero.projects')} <ArrowRight size={17} /></a>
-          <a className="button button-ghost" href={socials.email}>{t('hero.contact')} <Send size={16} /></a>
+          <a className="button" href={`/${lang}#projects`}>{t('hero.projects')} <ArrowUpRight size={17} /></a>
+          <button className="button button-ghost" type="button" disabled aria-label={`${t('hero.downloadCv')} — ${t('hero.cvUnavailable')}`} title={t('hero.cvUnavailable')}>{t('hero.downloadCv')} <Download size={16} /></button>
         </div>
         <div className="social-row">
-          <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><i className="fi fi-brands-github text-2xl" aria-hidden="true"></i></a>
-          <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><i className="fi fi-brands-linkedin text-2xl" aria-hidden="true"></i></a>
-          <a href={socials.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a>
-          <a href={socials.email} aria-label="Email"><Mail /></a>
+          <a href={socials.github} target="_blank" rel="noreferrer" aria-label="GitHub"><i className="fi fi-brands-github" aria-hidden="true" /></a>
+          <a href={socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><i className="fi fi-brands-linkedin" aria-hidden="true" /></a>
+          <a href={socials.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><i className="fi fi-brands-whatsapp" aria-hidden="true" /></a>
+          <a href={socials.email} aria-label="Email"><i className="fi fi-rr-envelope" aria-hidden="true" /></a>
           <span className="location">{t('hero.location')}</span>
         </div>
       </div>
       <div className="hero-art" aria-label={t('hero.avatarAlt')} role="img">
         <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="avatar-glow" />
-        <div className="avatar"><img src="src/assets/profil.png" alt="Profile" /></div>
+        <div className="avatar"><img src={profilePortrait} alt={t('hero.avatarAlt')} /></div>
         <div className="float-chip chip-code">&lt;/&gt;<small>CODE</small></div>
         <div className="float-chip chip-ai"><BrainCircuit /><small>AI</small></div>
         <div className="float-chip chip-data">01<span>10</span><small>DATA</small></div>

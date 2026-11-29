@@ -22,7 +22,6 @@ import { ExperienceSection } from "./components/sections/ExperienceSection";
 import { ServicesSection } from "./components/sections/ServicesSection";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
 import { ContactSection } from "./components/sections/ContactSection";
-import "@flaticon/flaticon-uicons/css/regular/rounded.css";
 import "./i18n";
 import "./App.css";
 

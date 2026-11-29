@@ -1,11 +1,11 @@
-import { ArrowUp, BrainCircuit, Code2, Database, Globe2, Workflow, Wrench } from 'lucide-react'
+import { BrainCircuit, Code2, Database, Layers3, ShoppingCart, Workflow, Wrench } from 'lucide-react'
 
 export const services = [
   { id: 'web', icon: Code2 },
-  { id: 'saas', icon: Database },
+  { id: 'saas', icon: Layers3 },
   { id: 'ai', icon: BrainCircuit },
   { id: 'automation', icon: Workflow },
-  { id: 'commerce', icon: Globe2 },
-  { id: 'backend', icon: Wrench },
-  { id: 'maintenance', icon: ArrowUp },
+  { id: 'commerce', icon: ShoppingCart },
+  { id: 'backend', icon: Database },
+  { id: 'maintenance', icon: Wrench },
 ] as const
