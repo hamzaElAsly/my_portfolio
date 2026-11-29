@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { ArrowDown, ArrowUpRight, BrainCircuit, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { socials } from '../../data/personal'
-import profilePortrait from '../../assets/profil.png'
+import profilePortrait from "/images/profil.png"; //"/images/hero.png
 
 type HeroSectionProps = { lang: 'fr' | 'en'; reducedMotion: boolean | null }
 
@@ -30,7 +30,7 @@ export function HeroSection({ lang, reducedMotion }: HeroSectionProps) {
       </div>
       <div className="hero-art" aria-label={t('hero.avatarAlt')} role="img">
         <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="avatar-glow" />
-        <div className="avatar"><img src={profilePortrait} alt={t('hero.avatarAlt')} /></div>
+        <div className="avatar"><img src={profilePortrait} alt={"Hamza El Asly"} /></div>
         <div className="float-chip chip-code">&lt;/&gt;<small>CODE</small></div>
         <div className="float-chip chip-ai"><BrainCircuit /><small>AI</small></div>
         <div className="float-chip chip-data">01<span>10</span><small>DATA</small></div>
