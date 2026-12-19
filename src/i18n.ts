@@ -68,42 +68,13 @@ const en = {
     },
   },
   projects: {
-    label: "PROJECTS",
-    filterLabel: "Filter projects",
-    filters: { all: "All", web: "Web", ecommerce: "E-commerce", automation: "SaaS & Automation" },
-    title: "Selected Projects",
-    lead: "A selection of projects across software development, web applications, e-commerce, and automation.",
-    open: "View case study",
-    close: "Close project details",
-    role: "My contribution",
-    statusLabel: "Status",
-    status: { done: "Completed", pending: "To be confirmed" },
-    items: [
-      {
-        category: "SaaS / E-commerce Operations",
-        description:
-          "A SaaS project focused on e-commerce operations management. Contributions included backend architecture, API development and integration, and AI integration for a chatbot and automation features.",
-        role: "Backend development, API design and integration, AI chatbot integration, and business process automation.",
-      },
-      {
-        category: "Digital Agency / Web Platform",
-        description:
-          "A digital agency web platform showcasing services and offers. The project includes lead generation forms and an administration interface for managing inquiries.",
-        role: "Responsibilities can be specified as project details are confirmed.",
-      },
-      {
-        category: "WooCommerce / E-commerce",
-        description:
-          "Customization of a WooCommerce store specializing in professional apparel, including catalog interfaces, product pages, and the shopping experience.",
-        role: "WooCommerce customization.",
-      },
-      {
-        category: "WooCommerce / E-commerce",
-        description:
-          "An e-commerce project dedicated to professional apparel, involving collection presentation, product pages, mobile experience, and the ordering journey.",
-        role: "Specific responsibilities have not been confirmed.",
-      },
-    ],
+    label: "04 / SELECTED WORK", filterLabel: "Filter projects", title: "Selected Projects",
+    lead: "Explore a selection of projects showcasing my experience in software development, business applications, artificial intelligence, automation, and web solutions.",
+    filters: { all: "All", business: "SaaS & Business", web: "Web & E-commerce", ai: "AI & Data", mobile: "Mobile", mini: "Mini Projects", saas: "SaaS", ecommerce: "E-commerce" },
+    count: "{{count}} projects", gallery: "Project gallery", miniTitle: "Mini Projects & Experiments", placeholder: "Project preview",
+    open: "View case study", close: "Close project details", role: "My contribution", technologies: "Technologies",
+    problem: "Problem", solution: "Solution", features: "Features", teamProject: "Team Project",
+    status: { completed: "Completed", unconfirmed: "To be confirmed" },
   },
   experience: {
     label: "EXPERIENCE & EDUCATION",
@@ -256,42 +227,13 @@ const fr = {
     },
   },
   projects: {
-    label: "PROJETS",
-    filterLabel: "Filtrer les projets",
-    filters: { all: "Tous", web: "Web", ecommerce: "E-commerce", automation: "SaaS & Automation" },
-    title: "Mes réalisations",
-    lead: "Une sélection de projets illustrant mon expérience en développement logiciel, applications web, e-commerce et automatisation.",
-    open: "Voir le cas d’étude",
-    close: "Fermer les détails du projet",
-    role: "Ma contribution",
-    statusLabel: "Statut",
-    status: { done: "Terminé", pending: "Statut à confirmer" },
-    items: [
-      {
-        category: "SaaS / Opérations e-commerce",
-        description:
-          "Projet SaaS consacré à la gestion des opérations e-commerce. Ma contribution a porté sur la conception du backend, le développement et l’intégration d’API, ainsi que l’intégration de l’intelligence artificielle pour un chatbot et des fonctionnalités d’automatisation.",
-        role: "Développement backend, conception et intégration d’API, intégration d’un chatbot IA et automatisation des processus métier.",
-      },
-      {
-        category: "Agence digitale / Plateforme web",
-        description:
-          "Plateforme web d’une agence digitale présentant ses offres et services. Le projet comprend des formulaires de génération de leads et une interface d’administration destinée au suivi des demandes.",
-        role: "Responsabilités à préciser lorsque les détails du projet seront confirmés.",
-      },
-      {
-        category: "WooCommerce / E-commerce",
-        description:
-          "Personnalisation d’une boutique WooCommerce spécialisée dans les vêtements professionnels, notamment les interfaces du catalogue, les fiches produits et l’expérience d’achat.",
-        role: "Personnalisation WooCommerce.",
-      },
-      {
-        category: "WooCommerce / E-commerce",
-        description:
-          "Projet e-commerce dédié aux vêtements professionnels, avec un travail sur la présentation des collections, les fiches produits, l’expérience mobile et le parcours de commande.",
-        role: "Responsabilités précises non confirmées.",
-      },
-    ],
+    label: "04 / SELECTED WORK", filterLabel: "Filtrer les projets", title: "Mes R?alisations",
+    lead: "D?couvrez une s?lection de projets illustrant mon exp?rience en d?veloppement logiciel, applications m?tier, intelligence artificielle, automatisation et solutions web.",
+    filters: { all: "Tous", business: "SaaS & Business", web: "Web & E-commerce", ai: "IA & Donn?es", mobile: "Mobile", mini: "Mini-projets", saas: "SaaS", ecommerce: "E-commerce" },
+    count: "{{count}} projets", gallery: "Galerie du projet", miniTitle: "Mini-projets & Exp?rimentations", placeholder: "Aper?u du projet",
+    open: "Voir le cas d??tude", close: "Fermer les d?tails du projet", role: "Ma contribution", technologies: "Technologies",
+    problem: "Probl?matique", solution: "Solution", features: "Fonctionnalit?s", teamProject: "Projet en ?quipe",
+    status: { completed: "Termin?", unconfirmed: "Statut ? confirmer" },
   },
   experience: {
     label: "EXPÉRIENCE & FORMATION",

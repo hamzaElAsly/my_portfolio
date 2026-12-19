@@ -24,7 +24,10 @@ test('portfolio sections and language routes are represented', () => {
 })
 
 test('projects, services and bilingual contact messages are present', () => {
-  for (const item of ['FlowMaroc', 'UpYourGrowth', 'Wolf Uniforms', 'Bianca Uniforms']) assert.ok(projects.includes(item))
+  for (const item of ['FlowMaroc', 'Gestion commerciale', 'Gestion services + WooCommerce', 'Gestion e-commerce multistore', 'Gestion cabinet d’avocat', 'Détection d’incendie', 'LocalBoost', 'Daman Ease', 'SPI Filters + WooCommerce', 'CV Extraction Platform', 'Snake Game', 'YouTube Downloader', 'Ballon rebondissant']) assert.ok(projects.includes(item))
+  assert.match(projects, /export const mainProjects = projects\.filter/)
+  assert.match(projects, /export const miniProjects = projects\.filter/)
+  assert.match(projects, /https:\/\/github\.com\/hamzaElAsly\/localboost/)
   for (const service of ['web', 'saas', 'ai', 'automation', 'commerce', 'backend', 'maintenance']) assert.ok(translations.includes(`${service}: {`))
   assert.match(translations, /sending:\s*"Sending\.\.\."/)
   assert.match(translations, /sending:\s*"Envoi en cours\.\.\."/)
