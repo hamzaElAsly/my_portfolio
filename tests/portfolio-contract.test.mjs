@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url'
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8')
 const sections = await Promise.all(['HeroSection', 'AboutSection', 'SkillsSection', 'ProjectsSection', 'ExperienceSection', 'ServicesSection', 'ContactSection'].map(name => readFile(new URL(`../src/components/sections/${name}.tsx`, import.meta.url), 'utf8')))
 const translations = await readFile(new URL('../src/i18n.ts', import.meta.url), 'utf8')
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+const projectComponents = await Promise.all(['ProjectCard', 'ProjectModal', 'ProjectGallery'].map(name => readFile(new URL(`../src/components/projects/${name}.tsx`, import.meta.url), 'utf8')))
 const projects = await readFile(new URL('../src/data/projects.ts', import.meta.url), 'utf8')
+const skills = await readFile(new URL('../src/data/skills.ts', import.meta.url), 'utf8')
 const endpoint = await readFile(new URL('../public/api/contact.php', import.meta.url), 'utf8')
 const styles = await readFile(new URL('../src/App.css', import.meta.url), 'utf8')
 const contactForm = await readFile(new URL('../src/components/sections/ContactForm.tsx', import.meta.url), 'utf8')
@@ -31,6 +34,13 @@ test('projects, services and bilingual contact messages are present', () => {
   for (const service of ['web', 'saas', 'ai', 'automation', 'commerce', 'backend', 'maintenance']) assert.ok(translations.includes(`${service}: {`))
   assert.match(translations, /sending:\s*"Sending\.\.\."/)
   assert.match(translations, /sending:\s*"Envoi en cours\.\.\."/)
+})
+
+test('French UI text is valid UTF-8 without common mojibake markers', () => {
+  const uiText = [html, translations, projects, skills, ...projectComponents].join('\n')
+  assert.match(html, /<meta charset="UTF-8"\s*\/>/i)
+  assert.doesNotMatch(uiText, /\u00c3[\u0080-\u00bf]|\u00c2[\u0080-\u00bf]|\u00e2\u20ac|\u00e2\u2020\u2014|\ufffd/)
+  for (const text of ['Mes Réalisations', 'expérience en développement', 'Développement', 'Fès', 'Fonctionnalités', 'Terminé']) assert.ok(uiText.includes(text), `Expected correctly accented text: ${text}`)
 })
 
 test('contact endpoint uses native PHP mail and retains the server protections', () => {
