@@ -243,11 +243,9 @@ function Site() {
           </a>
         </div>
       </footer>
-      {project !== null && (
-        <Suspense fallback={null}>
-          <ProjectModal projectIndex={project} onClose={closeProject} />
-        </Suspense>
-      )}
+      <Suspense fallback={null}>
+        <ProjectModal projectIndex={project} onClose={closeProject} />
+      </Suspense>
     </>
   );
 }

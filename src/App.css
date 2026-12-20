@@ -1716,6 +1716,98 @@
   .modal-content { overflow: visible; padding: 22px 20px 26px; }
   .project-count { flex-basis: 100%; margin: 3px 0 0; }
 }
+
+/* Project details modal: portal overlay with a persistent header and a dedicated scroll region. */
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.project-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 94vw);
+  max-width: 100%;
+  max-height: 90dvh;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #294533;
+  border-radius: 16px;
+  background: #080d0b;
+  color: #fff;
+}
+
+.modal-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding: 20px 74px 18px 26px;
+  border-bottom: 1px solid #294533;
+  background: #131d16;
+}
+
+.modal-heading-copy { min-width: 0; }
+.modal-header .project-meta { flex-wrap: wrap; gap: 8px; }
+.modal-header h2 { margin: 8px 0 0; color: #fff; font: 600 clamp(20px, 3vw, 28px)/1.2 var(--heading); overflow-wrap: anywhere; }
+.modal-header .modal-close { position: absolute; top: 50%; right: 18px; transform: translateY(-50%); background: #080d0b; border-color: #294533; border-radius: 8px; }
+.modal-header .modal-close:hover { border-color: #4af58a; color: #4af58a; }
+
+.modal-body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.28fr);
+  align-items: start;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+.modal-art {
+  position: sticky;
+  top: 0;
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 55%, #16321f, #0a100c 72%);
+  color: #4af58a;
+}
+
+.modal-art > span { color: #a7b7ad; font: 10px var(--mono); letter-spacing: .7px; text-transform: uppercase; }
+.modal-content { min-width: 0; overflow: visible; padding: 26px 30px calc(38px + env(safe-area-inset-bottom)); }
+.modal-section + .modal-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid #294533; }
+.modal-content .modal-section h3 { margin: 0 0 8px; color: #fff; font: 600 15px/1.35 var(--heading); }
+.modal-content .modal-section p { margin: 0; color: #a7b7ad; font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.modal-content .modal-section ul { overflow-wrap: anywhere; }
+.modal-content .team-badge { margin-top: 18px; }
+.modal-content .project-stack { margin: 12px 0 0; }
+.modal-content .project-external-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 22px; }
+
+@media (max-width: 680px) {
+  .modal-backdrop { display: block; padding: 0; }
+  .project-modal { width: 100%; max-width: none; max-height: 100dvh; min-height: 0; border-radius: 0; }
+  .modal-header { gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 68px 14px 18px; }
+  .modal-header .modal-close { right: 14px; }
+  .modal-body { display: block; min-height: 0; }
+  .modal-art { position: static; min-height: 160px; padding: 20px; }
+  .modal-content { padding: 20px 18px calc(30px + env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) {
   .project-card, .project-filters button { transition-duration: .01ms !important; }
   .project-card:hover, .project-filters button:hover { transform: none; }

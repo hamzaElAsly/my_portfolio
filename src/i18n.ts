@@ -73,7 +73,7 @@ const en = {
     filters: { all: "All", business: "SaaS & Business", web: "Web & E-commerce", ai: "AI & Data", mobile: "Mobile", mini: "Mini Projects", saas: "SaaS", ecommerce: "E-commerce" },
     count: "{{count}} projects", gallery: "Project gallery", miniTitle: "Mini Projects & Experiments", placeholder: "Project preview",
     open: "View case study", close: "Close project details", role: "My contribution", technologies: "Technologies",
-    problem: "Problem", solution: "Solution", features: "Features", teamProject: "Team Project",
+    context: "Project context", problem: "Problem", solution: "Solution", features: "Features", teamProject: "Team Project",
     status: { completed: "Completed", unconfirmed: "To be confirmed" },
   },
   experience: {
@@ -232,7 +232,7 @@ const fr = {
     filters: { all: "Tous", business: "SaaS & Business", web: "Web & E-commerce", ai: "IA & Données", mobile: "Mobile", mini: "Mini-projets", saas: "SaaS", ecommerce: "E-commerce" },
     count: "{{count}} projets", gallery: "Galerie du projet", miniTitle: "Mini-projets & Expérimentations", placeholder: "Aperçu du projet",
     open: "Voir le cas d’étude", close: "Fermer les détails du projet", role: "Ma contribution", technologies: "Technologies",
-    problem: "Problématique", solution: "Solution", features: "Fonctionnalités", teamProject: "Projet en équipe",
+    context: "Contexte du projet", problem: "Problématique", solution: "Solution", features: "Fonctionnalités", teamProject: "Projet en équipe",
     status: { completed: "Terminé", unconfirmed: "Statut à confirmer" },
   },
   experience: {
