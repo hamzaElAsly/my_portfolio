@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, X } from 'lucide-react'
 import { projects } from '../../data/projects'
 import { ProjectGallery } from './ProjectGallery'
+import { ProjectTechnologies } from './ProjectTechnologies'
 
 type ProjectModalProps = { projectIndex: number | null; onClose: () => void }
 
@@ -48,7 +49,7 @@ export function ProjectModal({ projectIndex, onClose }: ProjectModalProps) {
           {project.features && <><h3>{t('projects.features')}</h3><ul>{project.features[language].map(feature => <li key={feature}>{feature}</li>)}</ul></>}
           {project.personalRole && <><h3>{t('projects.role')}</h3><p>{project.personalRole[language]}</p></>}
           {project.isTeamProject && <p className="team-badge">{t('projects.teamProject')}</p>}
-          {project.technologies.length > 0 && <><h3>{t('projects.technologies')}</h3><div className="project-stack">{project.technologies.map(technology => <span key={technology}>{technology}</span>)}</div></>}
+          {project.technologies.length > 0 && <><h3>{t('projects.technologies')}</h3><ProjectTechnologies technologies={project.technologies} /></>}
           {project.githubUrl && <a className="text-link project-external-link" href={project.githubUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>}
         </div>
       </motion.div>

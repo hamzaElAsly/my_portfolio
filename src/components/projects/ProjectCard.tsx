@@ -2,13 +2,9 @@ import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Project } from '../../data/projects'
+import { ProjectTechnologies } from './ProjectTechnologies'
 
 type ProjectCardProps = { project: Project; index: number; reducedMotion: boolean | null; onOpen: () => void; compact?: boolean }
-const technologyIcons: Record<string, string> = {
-  'Node.js': 'nodejs-plain', 'Express.js': 'express-original', PostgreSQL: 'postgresql-plain', 'Prisma ORM': 'prisma-original', Redis: 'redis-plain',
-  Laravel: 'laravel-plain', PHP: 'php-plain', MySQL: 'mysql-plain', WooCommerce: 'woocommerce-plain', WordPress: 'wordpress-plain',
-  Python: 'python-plain', HTML: 'html5-plain', CSS: 'css3-plain', JavaScript: 'javascript-plain', React: 'react-original', Docker: 'docker-plain',
-}
 
 export function ProjectCard({ project, index, reducedMotion, onOpen, compact = false }: ProjectCardProps) {
   const { t, i18n } = useTranslation()
@@ -23,7 +19,7 @@ export function ProjectCard({ project, index, reducedMotion, onOpen, compact = f
       <div className="project-meta"><span className="project-category">{project.categories.map(category => t(`projects.filters.${category}`)).join(' · ')}</span><span className={`status ${project.status === 'completed' ? 'done' : 'status-unconfirmed'}`}>{t(`projects.status.${project.status}`)}</span></div>
       <h3>{project.title}</h3><p>{project.description[language]}</p>
       {project.isTeamProject && <span className="team-badge">{t('projects.teamProject')}</span>}
-      {project.technologies.length > 0 && <div className="project-stack">{project.technologies.slice(0, compact ? 4 : 5).map(technology => <span key={technology}>{technologyIcons[technology] && <i className={`devicon-${technologyIcons[technology]} colored`} aria-hidden="true" />} {technology}</span>)}</div>}
+      {project.technologies.length > 0 && <ProjectTechnologies technologies={project.technologies} limit={compact ? 4 : 5} />}
       <button type="button" className="text-link" onClick={onOpen}>{t('projects.open')} <ArrowUpRight size={15} /></button>
     </div>
   </motion.article>

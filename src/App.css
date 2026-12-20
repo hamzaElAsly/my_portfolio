@@ -762,12 +762,47 @@
   margin: 15px 0
 }
 
-.project-stack span {
+.project-stack > span {
   background: #17221a;
   color: #9aaa9e;
   border-radius: 3px;
   padding: 6px 8px;
   font: 9px var(--mono)
+}
+
+.project-stack .technology-badge {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #131d16;
+  border: 1px solid #294533;
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: #cbd8ce;
+  transition: border-color .2s, background .2s;
+}
+
+.project-stack .technology-badge:hover {
+  border-color: #4af58a88;
+  background: #19251c;
+}
+
+.technology-badge img,
+.technology-badge i {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: inline-grid;
+  place-items: center;
+  object-fit: contain;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.technology-badge > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .text-link {
@@ -1554,7 +1589,7 @@
 .project-info h3 { margin-top: 13px; font-size: 23px; color: #fff; }
 .project-info > p { min-height: 0; color: #a7b7ad; font-size: 13px; line-height: 1.7; }
 .project-stack { gap: 7px; }
-.project-stack span { color: #b8c8bd; background: #1b2a20; border: 1px solid #294533; border-radius: 999px; padding: 6px 10px; font-size: 10px; }
+.project-stack > span { color: #b8c8bd; background: #1b2a20; border: 1px solid #294533; border-radius: 999px; padding: 6px 10px; font-size: 10px; }
 .text-link { min-height: 40px; font-size: 12px; }
 
 .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
