@@ -638,6 +638,7 @@
 }
 
 .skill-icon i { font-size: 21px; line-height: 1 }
+.skill-icon img { width: 21px; height: 21px; object-fit: contain; display: block }
 .skill-fallback { color: var(--green); font: 600 9px var(--mono); letter-spacing: -.4px }
 
 @media (prefers-reduced-motion: reduce) {

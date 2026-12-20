@@ -25,9 +25,9 @@ export function ProjectsSection({ reducedMotion, onProjectOpen }: ProjectsSectio
       <AnimatePresence mode="popLayout">{visibleMain.map(({ project, index }) => <ProjectCard key={project.id} project={project} index={index} reducedMotion={reducedMotion} onOpen={() => onProjectOpen(index)} />)}</AnimatePresence>
     </div>}
     {visibleMini.length > 0 && <div className="mini-projects-block">
-      <div className="mini-projects-heading"><span className="eyebrow">03 / EXPERIMENTS</span><h3>{t('projects.miniTitle')}</h3></div>
+      {/* <div className="mini-projects-heading"><span className="eyebrow">03 / EXPERIMENTS</span><h3>{t('projects.miniTitle')}</h3></div> */}
       <motion.div layout className="project-grid mini-project-grid">
-        <AnimatePresence mode="popLayout">{visibleMini.map(({ project, index }) => <ProjectCard key={project.id} project={project} index={index} reducedMotion={reducedMotion} onOpen={() => onProjectOpen(index)} compact />)}</AnimatePresence>
+      <AnimatePresence mode="popLayout">{visibleMini.map(({ project, index }) => <ProjectCard key={project.id} project={project} index={index} reducedMotion={reducedMotion} onOpen={() => onProjectOpen(index)} compact />)}</AnimatePresence>
       </motion.div>
     </div>}
   </section>

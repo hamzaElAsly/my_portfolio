@@ -18,7 +18,7 @@ export type Project = {
   problem?: ProjectContent
   solution?: ProjectContent
   features?: { fr: string[]; en: string[] }
-  personalRole?: ProjectContent
+  personalRole?: ProjectContentw
 }
 
 export const projects: Project[] = [

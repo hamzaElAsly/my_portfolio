@@ -68,7 +68,7 @@ const en = {
     },
   },
   projects: {
-    label: "04 / SELECTED WORK", filterLabel: "Filter projects", title: "Selected Projects",
+    label: "03 / SELECTED WORK", filterLabel: "Filter projects", title: "Selected Projects",
     lead: "Explore a selection of projects showcasing my experience in software development, business applications, artificial intelligence, automation, and web solutions.",
     filters: { all: "All", business: "SaaS & Business", web: "Web & E-commerce", ai: "AI & Data", mobile: "Mobile", mini: "Mini Projects", saas: "SaaS", ecommerce: "E-commerce" },
     count: "{{count}} projects", gallery: "Project gallery", miniTitle: "Mini Projects & Experiments", placeholder: "Project preview",
@@ -227,7 +227,7 @@ const fr = {
     },
   },
   projects: {
-    label: "04 / SELECTED WORK", filterLabel: "Filtrer les projets", title: "Mes Réalisations",
+    label: "03 / TRAVAUX", filterLabel: "Filtrer les projets", title: "Mes Réalisations",
     lead: "Découvrez une sélection de projets illustrant mon expérience en développement logiciel, applications métier, intelligence artificielle, automatisation et solutions web.",
     filters: { all: "Tous", business: "SaaS & Business", web: "Web & E-commerce", ai: "IA & Données", mobile: "Mobile", mini: "Mini-projets", saas: "SaaS", ecommerce: "E-commerce" },
     count: "{{count}} projets", gallery: "Galerie du projet", miniTitle: "Mini-projets & Expérimentations", placeholder: "Aperçu du projet",

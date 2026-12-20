@@ -1,4 +1,4 @@
-export type Skill = { name: string; category: string; devicon?: string; fallback?: string }
+export type Skill = { name: string; category: string; devicon?: string; fallback?: string; image?: string }
 
 export const skills: Skill[] = [
   { name: 'HTML5', category: 'Frontend', devicon: 'html5-plain' },
@@ -16,10 +16,10 @@ export const skills: Skill[] = [
   { name: 'Java', category: 'Backend', devicon: 'java-plain' },
   { name: 'Python', category: 'Backend', devicon: 'python-plain' },
   { name: 'MySQL', category: 'Databases', devicon: 'mysql-plain' },
-  { name: 'PostgreSQL', category: 'Databases', devicon: 'postgresql-plain' },
   { name: 'MongoDB', category: 'Databases', devicon: 'mongodb-plain' },
   { name: 'Redis', category: 'Databases', devicon: 'redis-plain' },
-  { name: 'Prisma', category: 'Databases', devicon: 'prisma-original' },
+  { name: 'Prisma ORM', category: 'Databases', devicon: 'prisma-original' },
+  { name: 'PostgreSQL', category: 'Databases', devicon: 'postgresql-plain' },
   { name: 'Docker', category: 'Tools & DevOps', devicon: 'docker-plain' },
   { name: 'Git', category: 'Tools & DevOps', devicon: 'git-plain' },
   { name: 'GitHub', category: 'Tools & DevOps', devicon: 'github-original' },
@@ -28,13 +28,12 @@ export const skills: Skill[] = [
   { name: 'NumPy', category: 'AI & Data', devicon: 'numpy-plain' },
   { name: 'Pandas', category: 'AI & Data', devicon: 'pandas-plain' },
   { name: 'REST API', category: 'Backend', fallback: 'API' },
-  { name: 'Prisma ORM', category: 'Databases', fallback: 'ORM' },
-  { name: 'Postman', category: 'Tools & DevOps', fallback: 'P' },
-  { name: 'Swagger', category: 'Tools & DevOps', fallback: '↗' },
-  { name: 'CI/CD', category: 'Tools & DevOps', fallback: 'CI' },
-  { name: 'Hostinger', category: 'Tools & DevOps', fallback: 'H' },
-  { name: 'OpenAI', category: 'AI & Data', fallback: 'AI' },
+  { name: 'Swagger', category: 'Backend', image: '/images/swagger.webp' },
+  { name: 'Postman', category: 'Tools & DevOps', image: '/images/postman.webp' },
+  { name: 'CI/CD', category: 'Tools & DevOps', image: '/images/ci_cd.png' },
+  { name: 'Hostinger', category: 'Tools & DevOps', image: '/images/hostinger.webp' },
+  { name: 'OpenAI API', category: 'AI & Data', image: '/images/openai-light.webp' },
   { name: 'AI Agents', category: 'AI & Data', fallback: 'AI' },
-  { name: 'Webhooks', category: 'AI & Data', fallback: '↗' },
+  { name: 'Webhooks', category: 'AI & Data', image: '/images/webhook.webp' },
   { name: 'NLP', category: 'AI & Data', fallback: 'NLP' },
 ]
